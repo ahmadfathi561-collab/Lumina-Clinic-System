@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادات لومينا | حجز وإدارة عيادات الأسنان والتجميل</title>
+<meta name="description" content="نظام تجريبي لحجز وإدارة عيادات الأسنان والتجميل: حجز أونلاين، استقبال، ملفات مرضى، فواتير وتقارير.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17332f;--muted:#667a75;--teal:#0f766e;--teal2:#115e59;--mint:#e7f3ef;--ivory:#fbf8f1;--gold:#c69a4a;--gold2:#e8d5ae;--line:#dce7e1;--card:#fff;--red:#b42318;--amber:#b54708;--blue:#175cd3;--shadow:0 18px 45px rgba(23,51,47,.10);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(198,154,74,.55);outline-offset:2px}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(251,248,241,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:900}.brand-mark{width:46px;height:46px;border-radius:15px;background:var(--teal2);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}.brand small{display:block;color:var(--muted);font-weight:600;line-height:1.2}.navlinks{display:flex;gap:22px;color:#405650;font-weight:700}.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--teal);color:#fff}.btn-dark{background:var(--ink);color:#fff}.btn-gold{background:var(--gold);color:#fff}.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-soft{background:var(--mint);color:var(--teal2)}.btn-danger{background:#fff1f0;color:var(--red);border:1px solid #f3c6c0}.btn-sm{padding:7px 13px;font-size:.9rem}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.demo-strip{background:var(--ink);color:#e9f4f0;text-align:center;padding:8px 16px;font-size:.92rem}.demo-strip b{color:var(--gold2)}
+.hero{padding:64px 0 52px;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(198,154,74,.18),transparent 30%),radial-gradient(circle at 88% 8%,rgba(15,118,110,.16),transparent 34%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--teal2);font-weight:800;font-size:.9rem}.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(2.35rem,5.4vw,4.5rem);line-height:1.18;margin:18px 0 14px;letter-spacing:-.02em}h1 .accent{color:var(--teal);font-family:Amiri,serif}h2{font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.3;margin:0 0 10px}h3{margin:0 0 8px}.lead{font-size:1.13rem;color:#52665f;max-width:650px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.hero-points{display:flex;gap:18px;flex-wrap:wrap;color:#405650;font-weight:700}.hero-points span:before{content:"✓";color:var(--teal);margin-left:6px;font-weight:900}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:24px;box-shadow:var(--shadow);position:relative}.hero-card:before{content:"";position:absolute;inset:14px;border:1px solid rgba(198,154,74,.35);border-radius:24px;pointer-events:none}.clinic-visual{height:300px;border-radius:24px;background:linear-gradient(145deg,#dff0ea,#f7ecd2);position:relative;overflow:hidden;display:grid;place-items:center}.clinic-visual svg{width:72%;max-width:360px}.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-weight:800}.float-a{right:22px;bottom:92px}.float-b{left:22px;top:34px}.float-card small{display:block;color:var(--muted);font-weight:600}.next-slot{margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--mint);border-radius:18px;padding:15px 17px}
+section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head p{color:var(--muted);max-width:620px;margin:0}
+.grid{display:grid;gap:18px}.services{grid-template-columns:repeat(3,1fr)}.doctors{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr)}.testimonials{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 28px rgba(23,51,47,.05)}.service-card{display:flex;flex-direction:column;gap:8px}.icon{width:48px;height:48px;border-radius:16px;background:var(--mint);color:var(--teal2);display:grid;place-items:center}.meta{color:var(--muted);font-size:.94rem}.price-row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:14px}.price{font-size:1.25rem;font-weight:900;color:var(--teal2)}
+.doctor-card{text-align:center}.avatar{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--teal),#2a9d8f);border:5px solid var(--mint)}.doctor-card:nth-child(2) .avatar{background:linear-gradient(145deg,#9a6b2f,var(--gold))}.doctor-card:nth-child(3) .avatar{background:linear-gradient(145deg,#315c6b,#5b8a97)}.tag{display:inline-block;background:var(--mint);color:var(--teal2);border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:800}
+.why{background:var(--ink);color:#eef7f3}.why .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13);color:#eef7f3;box-shadow:none}.why .meta{color:#bfd2ca}.why .icon{background:rgba(255,255,255,.1);color:var(--gold2)}
+.quote{font-size:1.05rem}.stars{color:var(--gold);letter-spacing:2px}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-list{display:grid;gap:12px}.contact-item{display:flex;gap:12px;align-items:flex-start}.map{height:100%;min-height:260px;border-radius:var(--radius);background:linear-gradient(135deg,#e8f2ed,#f5ead2);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:24px}
+footer{background:#102622;color:#cfe0d9;padding:34px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* Admin */
+.admin-shell{padding:28px 0 56px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px}.role-box{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px}.role-box select{border:0;background:var(--mint);border-radius:999px;padding:8px 12px;font-weight:800;color:var(--teal2)}
+.admin-layout{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}.sidebar{background:var(--ink);color:#eaf4f0;border-radius:26px;padding:18px;position:sticky;top:92px}.side-btn{width:100%;border:0;background:transparent;color:inherit;text-align:right;padding:12px 14px;border-radius:14px;font-weight:800;display:flex;gap:10px;align-items:center}.side-btn:hover,.side-btn.active{background:rgba(255,255,255,.11)}.side-note{font-size:.86rem;color:#b9cec6;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;margin-top:14px}
+.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.kpi{padding:19px}.kpi small{color:var(--muted);font-weight:700}.kpi strong{display:block;font-size:1.75rem;line-height:1.25}.kpi span{font-size:.9rem;color:var(--teal2);font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 8px 28px rgba(23,51,47,.05);margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.field{display:grid;gap:6px}.field label{font-weight:800;font-size:.92rem}.input,select.input,textarea.input{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff;color:var(--ink)}.input::placeholder{color:#93a49e}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:760px}.table th,.table td{padding:12px 10px;border-bottom:1px solid #edf2ef;text-align:right;vertical-align:middle}.table th{color:var(--muted);font-size:.88rem}.status{display:inline-flex;border-radius:999px;padding:3px 10px;font-size:.84rem;font-weight:900;white-space:nowrap}.st-confirmed{background:#e8f1ff;color:var(--blue)}.st-waiting{background:#fff4e5;color:var(--amber)}.st-session{background:#e7f3ef;color:var(--teal2)}.st-completed{background:#eaf7ee;color:#067647}.st-cancelled{background:#fff1f0;color:var(--red)}.st-noshow{background:#f2f4f7;color:#475467}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:34px 16px;border:1px dashed var(--line);border-radius:18px;background:#fcfdfc}.queue{display:grid;gap:12px}.queue-item{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px}.time-box{background:var(--mint);border-radius:14px;text-align:center;padding:9px;font-weight:900;color:var(--teal2)}
+.two-col{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.patient-grid{grid-template-columns:repeat(2,1fr)}.patient-card{cursor:pointer}.patient-card:hover{border-color:#bcd6cb}.balance{font-weight:900;color:var(--amber)}.paid{color:#067647;font-weight:900}
+.toggle{position:relative;width:52px;height:30px;flex:none}.toggle input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}.toggle span{position:absolute;inset:0;background:#cfdcd6;border-radius:999px;transition:.2s}.toggle span:after{content:"";position:absolute;width:24px;height:24px;background:#fff;border-radius:50%;top:3px;right:3px;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.18)}.toggle input:checked+span{background:var(--teal)}.toggle input:checked+span:after{transform:translateX(-22px)}
+.chart-bars{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:110px 1fr 74px;gap:12px;align-items:center}.bar-track{height:14px;background:#edf3f0;border-radius:999px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#35a58f);border-radius:999px}.donut-wrap{display:flex;align-items:center;gap:20px}.legend{display:grid;gap:7px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-left:7px}
+/* Modal / booking */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,38,34,.58);backdrop-filter:blur(5px);z-index:80;display:grid;place-items:center;padding:16px}.modal{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:28px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.25)}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}.close{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:50%;font-size:1.2rem}.steps{display:flex;gap:8px;margin:0 0 20px}.step{flex:1;text-align:center;font-size:.86rem;font-weight:800;color:var(--muted)}.step:before{content:"";display:block;height:5px;border-radius:999px;background:#e3ece7;margin-bottom:7px}.step.active{color:var(--teal2)}.step.active:before{background:var(--gold)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px;text-align:right;font-weight:800}.choice small{display:block;color:var(--muted);font-weight:600}.choice.selected{border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px var(--teal)}.choice:disabled{opacity:.42;text-decoration:line-through}
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.date-btn{text-align:center;padding:10px 4px}.date-btn b{display:block;font-size:1.15rem}.slot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.slot{text-align:center}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}.error{color:var(--red);font-size:.9rem;font-weight:700;min-height:1.4em}.summary{background:var(--mint);border-radius:18px;padding:16px;display:grid;gap:5px}.success-icon{width:74px;height:74px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;margin:0 auto 14px}.ref{font-size:1.35rem;font-weight:900;letter-spacing:.04em;color:var(--teal2)}
+.toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,20px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);font-weight:800;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(50%,0)}
+@media(max-width:980px){.navlinks{display:none}.hero-grid,.two-col{grid-template-columns:1fr}.services,.doctors,.testimonials{grid-template-columns:repeat(2,1fr)}.features,.kpis{grid-template-columns:repeat(2,1fr)}.admin-layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:6px}.side-btn{white-space:nowrap;width:auto}.side-note{display:none}.choice-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{width:calc(100% - 22px)}.nav{min-height:64px}.brand small{display:none}.nav-actions .btn-ghost{display:none}.hero{padding:38px 0}.services,.doctors,.testimonials,.features,.contact-grid,.patient-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.clinic-visual{height:240px}.float-a{bottom:76px}.queue-item{grid-template-columns:64px 1fr}.queue-item .actions{grid-column:1/-1}.date-grid{grid-template-columns:repeat(4,1fr)}.slot-grid{grid-template-columns:repeat(3,1fr)}.form-grid{grid-template-columns:1fr}.modal{padding:20px;border-radius:22px}.bar-row{grid-template-columns:86px 1fr 62px}.role-box{width:100%;justify-content:space-between}}
+
+/* ===== Premium motion & conversion upgrade ===== */
+:root{--deep:#0b2925;--aqua:#2dd4bf;--champagne:#e9cf9a;--glass:rgba(255,255,255,.72);--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-padding-top:96px}body{overflow-x:hidden}
+.scroll-progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--gold),var(--aqua),var(--teal));box-shadow:0 0 18px rgba(45,212,191,.55)}
+.topbar{transition:box-shadow .35s var(--ease),background .35s}.topbar.scrolled{box-shadow:0 14px 38px rgba(11,41,37,.13);background:rgba(251,248,241,.96)}
+.navlinks a{position:relative;padding:8px 0}.navlinks a:after{content:"";position:absolute;right:0;bottom:2px;height:2px;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}.navlinks a:hover:after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}.btn:before{content:"";position:absolute;inset:-40% auto -40% -35%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg) translateX(-180%);transition:transform .65s var(--ease);z-index:-1}.btn:hover:before{transform:skewX(-18deg) translateX(520%)}.btn-primary{background:linear-gradient(135deg,#0b5f57,var(--teal) 55%,#15957f);box-shadow:0 14px 30px rgba(15,118,110,.28)}.btn-primary:hover{box-shadow:0 20px 42px rgba(15,118,110,.36);transform:translateY(-3px)}.btn-gold{background:linear-gradient(135deg,#a97c2f,var(--gold),#dcb96f);box-shadow:0 14px 30px rgba(198,154,74,.32)}.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none;z-index:0}@keyframes ripple{to{transform:scale(4);opacity:0}}
+.hero{position:relative;isolation:isolate;padding:78px 0 66px;background:radial-gradient(circle at 88% 12%,rgba(45,212,191,.20),transparent 31%),radial-gradient(circle at 8% 84%,rgba(198,154,74,.22),transparent 34%),linear-gradient(180deg,#fffdf7,var(--ivory))}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(15,118,110,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(15,118,110,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 50% 35%,#000,transparent 78%);animation:gridDrift 18s linear infinite alternate}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-190px;top:-210px;z-index:-1;background:conic-gradient(from 120deg,rgba(45,212,191,.20),rgba(233,207,154,.28),rgba(15,118,110,.10),rgba(45,212,191,.20));filter:blur(34px);animation:orbFloat 11s ease-in-out infinite alternate}
+@keyframes gridDrift{to{background-position:54px 28px}}@keyframes orbFloat{to{transform:translate(46px,34px) scale(1.08) rotate(18deg)}}
+.hero-copy{position:relative;z-index:2}.eyebrow{box-shadow:0 10px 28px rgba(23,51,47,.08);backdrop-filter:blur(10px)}.eyebrow i{box-shadow:0 0 0 0 rgba(198,154,74,.55);animation:pulseDot 2s infinite}@keyframes pulseDot{70%{box-shadow:0 0 0 9px rgba(198,154,74,0)}100%{box-shadow:0 0 0 0 rgba(198,154,74,0)}}
+h1{font-size:clamp(2.3rem,4.7vw,4.15rem)}h1 .line{display:block;overflow:hidden}h1 .line>span{display:inline-block;animation:headlineUp .95s var(--ease) both}h1 .line:nth-child(2)>span{animation-delay:.14s}@keyframes headlineUp{from{opacity:0;transform:translateY(70%) rotate(1.5deg)}to{opacity:1;transform:none}}
+h1 .accent{background:linear-gradient(90deg,var(--teal2),#15957f,var(--gold),var(--teal2));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientText 6s ease-in-out infinite alternate}@keyframes gradientText{to{background-position:100% 0}}
+.hero .lead{animation:fadeUp .9s .25s var(--ease) both}.hero-cta{animation:fadeUp .9s .38s var(--ease) both}.hero-points{animation:fadeUp .9s .5s var(--ease) both}@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.magnetic{will-change:transform}.availability-strip{margin-top:24px;display:flex;align-items:center;gap:12px;max-width:610px;padding:13px 16px;border:1px solid rgba(15,118,110,.18);border-radius:18px;background:rgba(255,255,255,.66);backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(23,51,47,.08);animation:fadeUp .9s .62s var(--ease) both}.live-dot{width:11px;height:11px;flex:none;border-radius:50%;background:#12b76a;box-shadow:0 0 0 0 rgba(18,183,106,.5);animation:pulseDot 1.8s infinite}.availability-strip b{color:var(--teal2)}.availability-strip small{display:block;color:var(--muted);font-weight:700}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:610px;margin-top:16px;animation:fadeUp .9s .74s var(--ease) both}.hero-stat{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.58);border:1px solid rgba(220,231,225,.9);backdrop-filter:blur(12px)}.hero-stat strong{display:block;font-size:1.45rem;line-height:1.15;color:var(--ink)}.hero-stat span{font-size:.86rem;color:var(--muted);font-weight:800}
+.hero-card{transform-style:preserve-3d;will-change:transform;background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.68));backdrop-filter:blur(18px);box-shadow:0 34px 90px rgba(11,41,37,.18);animation:heroCardIn 1.05s .18s var(--ease) both}.hero-card:after{content:"";position:absolute;inset:-1px;border-radius:33px;padding:1px;background:linear-gradient(135deg,rgba(233,207,154,.9),transparent 35%,rgba(45,212,191,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}@keyframes heroCardIn{from{opacity:0;transform:translateY(42px) rotate(-1.5deg) scale(.97)}to{opacity:1;transform:none}}
+.clinic-visual{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.95),transparent 34%),linear-gradient(145deg,#cdeee5,#f7ecd2 58%,#dff3ee)}.clinic-visual:before,.clinic-visual:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(15,118,110,.18);animation:ringPulse 5s ease-in-out infinite}.clinic-visual:before{width:270px;height:270px}.clinic-visual:after{width:360px;height:360px;animation-delay:1.2s}@keyframes ringPulse{50%{transform:scale(1.07);opacity:.45}}
+.clinic-visual svg{position:relative;z-index:1;filter:drop-shadow(0 22px 28px rgba(15,118,110,.18));animation:smileFloat 5.5s ease-in-out infinite}@keyframes smileFloat{50%{transform:translateY(-10px) rotate(-1deg)}}
+.float-card{z-index:3;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-color:rgba(255,255,255,.85);box-shadow:0 20px 45px rgba(11,41,37,.16);transform:translateZ(38px)}.float-a{animation:floaty 4.8s ease-in-out infinite}.float-b{animation:floaty 5.6s .7s ease-in-out infinite}.float-c{left:22px;bottom:92px;animation:floaty 5.2s 1.1s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10px) translateZ(38px)}}.float-card .mini-label{display:flex;align-items:center;gap:7px}.float-card .mini-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 5px rgba(18,183,106,.14)}
+.next-slot{position:relative;overflow:hidden;background:linear-gradient(135deg,#e7f3ef,#fff7e4)}.next-slot:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65),transparent 70%);transform:translateX(120%);animation:slotShine 4.5s ease-in-out infinite}@keyframes slotShine{45%,100%{transform:translateX(-120%)}}.next-slot>*{position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--delay,0s)}.reveal.in{opacity:1;transform:none}
+.card{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}.service-card,.doctor-card,.testimonials .card{position:relative;overflow:hidden;animation:cardIn .8s var(--ease) both}.service-card:nth-child(2),.doctor-card:nth-child(2),.testimonials .card:nth-child(2){animation-delay:.1s}.service-card:nth-child(3),.doctor-card:nth-child(3),.testimonials .card:nth-child(3){animation-delay:.2s}.service-card:nth-child(4){animation-delay:.3s}.service-card:nth-child(5){animation-delay:.4s}.service-card:nth-child(6){animation-delay:.5s}@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.service-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--teal),var(--aqua),var(--gold));transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}.service-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;left:-78px;top:-92px;background:radial-gradient(circle,rgba(45,212,191,.20),transparent 68%);transition:transform .6s var(--ease)}.service-card:nth-child(3n+2):after{background:radial-gradient(circle,rgba(198,154,74,.24),transparent 68%)}.service-card:nth-child(3n):after{background:radial-gradient(circle,rgba(49,92,107,.20),transparent 68%)}.service-card:hover{transform:translateY(-10px);box-shadow:0 28px 58px rgba(11,41,37,.15);border-color:rgba(15,118,110,.28)}.service-card:hover:before{transform:scaleX(1)}.service-card:hover:after{transform:scale(1.45)}.service-card>*{position:relative;z-index:1}.service-card .icon{width:58px;height:58px;border-radius:19px;font-size:1.35rem;background:linear-gradient(145deg,#e7f3ef,#fff4d9);box-shadow:inset 0 0 0 1px rgba(15,118,110,.10),0 12px 24px rgba(15,118,110,.12);transition:transform .45s var(--ease)}.service-card:hover .icon{transform:translateY(-4px) rotate(-6deg) scale(1.06)}
+.doctor-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(45,212,191,.16),transparent 48%);opacity:0;transition:opacity .45s}.doctor-card:hover{transform:translateY(-10px);box-shadow:0 30px 62px rgba(11,41,37,.16)}.doctor-card:hover:before{opacity:1}.doctor-card>*{position:relative;z-index:1}.avatar{position:relative;box-shadow:0 18px 36px rgba(15,118,110,.22);transition:transform .5s var(--ease)}.avatar:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(198,154,74,.65);animation:spinSlow 14s linear infinite}.doctor-card:hover .avatar{transform:scale(1.06) rotate(-2deg)}@keyframes spinSlow{to{transform:rotate(360deg)}}
+.why{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 10%,rgba(45,212,191,.18),transparent 32%),radial-gradient(circle at 90% 90%,rgba(198,154,74,.18),transparent 34%),var(--deep)}.why .card{backdrop-filter:blur(12px)}.why .card:hover{transform:translateY(-8px);background:rgba(255,255,255,.10);border-color:rgba(233,207,154,.38)}
+.testimonials .card:hover{transform:translateY(-8px) rotate(-.35deg);box-shadow:0 26px 54px rgba(11,41,37,.13)}.stars{text-shadow:0 5px 16px rgba(198,154,74,.35)}
+/* Owner showcase */
+.showcase{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#f4faf7)}.showcase:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-260px;top:-300px;background:radial-gradient(circle,rgba(45,212,191,.18),transparent 66%)}.showcase-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:center}.showcase-copy h2{font-size:clamp(2rem,4vw,3.25rem)}.showcase-copy .lead{font-size:1.05rem}.benefit-list{display:grid;gap:12px;margin:24px 0}.benefit{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.78);transition:transform .35s var(--ease),box-shadow .35s}.benefit:hover{transform:translateX(-6px);box-shadow:0 16px 36px rgba(11,41,37,.10)}.benefit svg{flex:none;color:var(--teal);margin-top:3px}.benefit b{display:block}.benefit span{color:var(--muted);font-size:.93rem}
+.system-shell{position:relative;border-radius:32px;padding:18px;background:linear-gradient(150deg,#123b35,#0b2925 58%,#16463e);box-shadow:0 38px 90px rgba(11,41,37,.28);color:#eef7f3;overflow:hidden}.system-shell:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 8%,rgba(45,212,191,.28),transparent 34%),radial-gradient(circle at 8% 94%,rgba(198,154,74,.24),transparent 36%)}.system-shell>*{position:relative;z-index:1}.system-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.window-dots{display:flex;gap:7px}.window-dots i{width:10px;height:10px;border-radius:50%;background:#f97066}.window-dots i:nth-child(2){background:#fdb022}.window-dots i:nth-child(3){background:#32d583}.system-live{font-size:.86rem;font-weight:900;color:#a6f4c5}.system-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.system-tab{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#d7e8e1;border-radius:15px;padding:11px 7px;font-weight:900;transition:.35s var(--ease)}.system-tab:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}.system-tab.active{background:linear-gradient(135deg,var(--gold),#e5c57d);color:#17332f;border-color:transparent;box-shadow:0 12px 28px rgba(198,154,74,.30)}
+.system-panel{display:none;min-height:330px;border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:20px;background:rgba(255,255,255,.075);backdrop-filter:blur(14px)}.system-panel.active{display:block;animation:panelIn .55s var(--ease) both}@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}.system-panel h3{font-size:1.35rem}.system-panel p{color:#bfd2ca}.mini-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 14px;margin-top:10px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);animation:miniIn .55s var(--ease) both}.mini-row:nth-child(4){animation-delay:.08s}.mini-row:nth-child(5){animation-delay:.16s}.mini-row:nth-child(6){animation-delay:.24s}@keyframes miniIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}.mini-row small{display:block;color:#bfd2ca}.mini-pill{flex:none;border-radius:999px;padding:4px 11px;background:rgba(45,212,191,.18);color:#99f6e4;font-size:.84rem;font-weight:900}.mini-pill.gold{background:rgba(233,207,154,.20);color:var(--champagne)}.mini-progress{height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:14px}.mini-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--gold));transition:width 1s var(--ease)}.system-panel.active .mini-progress i{width:var(--w,72%)}
+.smile-lab{padding-top:18px}.smile-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.smile-visual{--smile:55%;position:relative;min-height:330px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#dff3ee,#fff7e4);box-shadow:var(--shadow)}.smile-layer{position:absolute;inset:0;display:grid;place-items:center;padding:34px}.smile-layer svg{width:min(88%,430px);filter:drop-shadow(0 24px 30px rgba(11,41,37,.14))}.smile-before{background:linear-gradient(145deg,#e8e2d4,#f4ead2)}.smile-after{background:linear-gradient(145deg,#c9f2e8,#fff8e8);clip-path:inset(0 calc(100% - var(--smile)) 0 0)}.smile-divider{position:absolute;top:0;bottom:0;right:var(--smile);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(15,118,110,.18),0 0 28px rgba(45,212,191,.55);transform:translateX(50%)}.smile-divider:after{content:"↔";position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:900}.smile-tag{position:absolute;top:18px;z-index:3;border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);font-weight:900;font-size:.86rem}.smile-tag.before{left:18px}.smile-tag.after{right:18px;color:var(--teal2)}.smile-range{width:100%;accent-color:var(--teal);margin-top:18px}.demo-note{font-size:.88rem;color:var(--muted)}
+.owner-cta{position:relative;overflow:hidden;border-radius:36px;padding:clamp(30px,5vw,56px);background:radial-gradient(circle at 88% 12%,rgba(45,212,191,.30),transparent 34%),radial-gradient(circle at 8% 92%,rgba(198,154,74,.32),transparent 38%),linear-gradient(135deg,#0b2925,#14534a);color:#fff;box-shadow:0 38px 90px rgba(11,41,37,.28)}.owner-cta:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;left:-150px;top:-190px;border:1px solid rgba(233,207,154,.35);box-shadow:0 0 0 44px rgba(255,255,255,.025),0 0 0 92px rgba(255,255,255,.018);animation:ringPulse 6s ease-in-out infinite}.owner-cta>*{position:relative;z-index:1}.owner-cta h2{font-size:clamp(2rem,4.5vw,3.5rem);max-width:760px}.owner-cta p{color:#cfe5dc;max-width:720px;font-size:1.06rem}.owner-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.owner-points{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.owner-points span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border-radius:999px;padding:7px 13px;font-weight:800;font-size:.9rem}
+.mobile-book{display:none}
+/* Admin + booking micro-motion */
+main:not(.hidden){animation:viewIn .55s var(--ease) both}@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sidebar{box-shadow:0 28px 64px rgba(11,41,37,.22)}.side-btn{position:relative;transition:background .3s,transform .3s var(--ease)}.side-btn:before{content:"";position:absolute;right:5px;top:50%;width:4px;height:0;border-radius:99px;background:var(--gold);transform:translateY(-50%);transition:height .3s var(--ease)}.side-btn:hover{transform:translateX(-4px)}.side-btn.active:before{height:58%}.side-btn.active{background:linear-gradient(90deg,rgba(198,154,74,.24),rgba(255,255,255,.10))}
+#adminContent>*{animation:adminIn .55s var(--ease) both}#adminContent>*:nth-child(2){animation-delay:.08s}@keyframes adminIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.kpi{position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;left:-34px;top:-44px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.18),transparent 68%)}.kpi:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(11,41,37,.12)}
+.bar-fill{transform-origin:right;animation:barGrow 1s var(--ease) both}@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.donut-wrap>div:first-child{animation:donutIn 1s var(--ease) both}@keyframes donutIn{from{opacity:0;transform:rotate(-35deg) scale(.88)}to{opacity:1;transform:none}}
+.modal-backdrop{animation:backdropIn .3s ease both}.modal{animation:modalIn .48s var(--ease) both}@keyframes backdropIn{from{opacity:0}}@keyframes modalIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.choice{transition:transform .25s var(--ease),border-color .25s,background .25s,box-shadow .25s}.choice:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(15,118,110,.45)}.choice.selected{animation:choicePop .38s var(--ease)}@keyframes choicePop{40%{transform:scale(1.045)}}.slot.selected{background:linear-gradient(135deg,var(--teal),#15957f);color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(15,118,110,.30)}
+.success-icon{position:relative;animation:successPop .65s var(--ease) both}.success-icon:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(45,212,191,.45);animation:successRing 1.4s ease-out infinite}@keyframes successPop{0%{opacity:0;transform:scale(.55)}65%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}@keyframes successRing{to{transform:scale(1.45);opacity:0}}
+.confetti-piece{position:absolute;top:86px;right:50%;width:10px;height:16px;box-shadow:0 4px 12px rgba(11,41,37,.18);border-radius:3px;pointer-events:none;z-index:5;animation:confettiFly 1.25s var(--ease) forwards}@keyframes confettiFly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(max-width:1500px){.admin-layout{grid-template-columns:210px minmax(0,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:980px){.showcase-grid,.smile-grid{grid-template-columns:1fr}.float-c{display:none}.hero-stats{max-width:none}}
+@media(max-width:640px){body{padding-bottom:76px}body.admin-open{padding-bottom:0}.hero{padding:42px 0 48px}.hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}.hero-stat{padding:11px 9px}.hero-stat strong{font-size:1.12rem}.hero-stat span{font-size:.76rem}.availability-strip{align-items:flex-start}.float-card{padding:9px 12px;font-size:.88rem}.float-b{left:12px;top:18px}.float-a{right:12px;bottom:70px}.system-tabs{grid-template-columns:repeat(2,1fr)}.system-panel{min-height:300px;padding:17px}.smile-visual{min-height:270px}.owner-cta{border-radius:28px}.mobile-book{position:fixed;z-index:70;right:14px;left:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border:1px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(11,41,37,.92);color:#fff;backdrop-filter:blur(16px);box-shadow:0 24px 55px rgba(11,41,37,.32);animation:fadeUp .7s .5s var(--ease) both}.mobile-book small{display:block;color:#bfd2ca;font-weight:700}.mobile-book .btn{flex:none}body.admin-open .mobile-book{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}.hero-card,.clinic-visual svg,.float-card{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="demo-strip">نسخة عرض تجريبية ببيانات وهمية — <b>عيادات لومينا</b> نموذج قابل للتخصيص لأي عيادة أسنان أو تجميل</div>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#" onclick="showView('public');return false" aria-label="عيادات لومينا">
+      <span class="brand-mark" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M7 3.5C4.8 3.5 3 5.4 3 8c0 1.5.5 2.4.9 3.8.5 1.7.8 4.1 1.1 6.2.2 1.5.6 2.5 1.6 2.5 1.4 0 1.3-2.2 2-3.6.4-.8 1-1.4 3.4-1.4s3 .6 3.4 1.4c.7 1.4.6 3.6 2 3.6 1 0 1.4-1 1.6-2.5.3-2.1.6-4.5 1.1-6.2.4-1.4.9-2.3.9-3.8 0-2.6-1.8-4.5-4-4.5-1.7 0-2.7.8-5 .8s-3.3-.8-5-.8Z" fill="currentColor"/></svg></span>
+      <span>عيادات لومينا<small>لطب وتجميل الأسنان</small></span>
+    </a>
+    <nav class="navlinks" aria-label="روابط الموقع">
+      <a href="#services">الخدمات</a><a href="#doctors">الأطباء</a><a href="#system">النظام</a><a href="#why">ليه لومينا؟</a><a href="#contact">تواصل معانا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="showView('admin')">لوحة الإدارة</button>
+      <button class="btn btn-primary" onclick="openBooking()">احجز موعدك</button>
+    </div>
+  </div>
+</header>
+
+<main id="publicView">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> حجز أونلاين في أقل من دقيقة</span>
+        <h1><span class="line"><span>ابتسامتك تبدأ من هنا،</span></span><span class="line"><span class="accent">من غير انتظار ولا لخبطة مواعيد</span></span></h1>
+        <p class="lead">احجز موعدك في عيادات لومينا لطب وتجميل الأسنان، اختار الخدمة والدكتور والوقت المناسب، وهيوصلك تأكيد برقم الحجز فورًا.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary magnetic" onclick="openBooking()">احجز موعدك الآن</button>
+          <a class="btn btn-ghost" href="#services">شوف الخدمات والأسعار</a>
+        </div>
+        <div class="hero-points"><span>تعقيم كامل</span><span>أطباء متخصصين</span><span>تقسيط متاح</span><span>مواعيد مسائية</span></div>
+        <div class="availability-strip" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><div><b>الحجز شغال دلوقتي</b><small id="availabilityText">بنراجع أقرب المواعيد المتاحة…</small></div></div>
+        <div class="hero-stats" aria-label="أرقام توضيحية عن تجربة الحجز">
+          <div class="hero-stat"><strong><span data-count="4.9" data-decimals="1">0</span>/5</strong><span>تقييم المرضى</span></div>
+          <div class="hero-stat"><strong>&lt;<span data-count="1">0</span> دقيقة</strong><span>لإتمام الحجز</span></div>
+          <div class="hero-stat"><strong><span data-count="24">0</span>/7</strong><span>حجز أونلاين</span></div>
+        </div>
+      </div>
+      <div class="hero-card" id="heroCard" aria-label="بطاقة تعريفية بالعيادة">
+        <div class="clinic-visual">
+          <svg viewBox="0 0 360 240" role="img" aria-label="رسم توضيحي لابتسامة صحية">
+            <circle cx="180" cy="112" r="88" fill="#fff" opacity=".72"/>
+            <path d="M105 72c-18 0-32 15-32 37 0 13 4 21 8 34 4 15 7 36 10 55 2 13 6 22 15 22 13 0 12-20 18-32 4-7 9-12 56-12s52 5 56 12c6 12 5 32 18 32 9 0 13-9 15-22 3-19 6-40 10-55 4-13 8-21 8-34 0-22-14-37-32-37-15 0-24 7-75 7s-60-7-75-7Z" fill="#fff" stroke="#0f766e" stroke-width="5"/>
+            <path d="M132 112c18 18 78 18 96 0" fill="none" stroke="#c69a4a" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="145" cy="88" r="6" fill="#17332f"/><circle cx="215" cy="88" r="6" fill="#17332f"/>
+            <path d="M62 54l8 18 18 8-18 8-8 18-8-18-18-8 18-8 8-18ZM302 38l6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14Z" fill="#c69a4a"/>
+          </svg>
+          <div class="float-card float-b">تقييم المرضى<small>4.9 من 5</small></div>
+          <div class="float-card float-a"><span class="mini-label">أقرب موعد متاح</span><small id="nextSlotText">جارٍ التحقق…</small></div>
+          <div class="float-card float-c"><span class="mini-label">قائمة الانتظار</span><small>منظمة لحظة بلحظة</small></div>
+        </div>
+        <div class="next-slot"><div><b>مواعيد اليوم بتتحدث لحظيًا</b><div class="meta">لو الوقت اتحجز، بيختفي من الاختيارات فورًا.</div></div><button class="btn btn-dark btn-sm" onclick="openBooking()">ابدأ الحجز</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services"><div class="wrap">
+    <div class="section-head"><div><h2>خدماتنا</h2><p>أسعار استرشادية للعرض التجريبي، والسعر النهائي بيتأكد بعد الكشف وخطة العلاج.</p></div><button class="btn btn-soft" onclick="openBooking()">حجز سريع</button></div>
+    <div class="grid services" id="servicesGrid"></div>
+  </div></section>
+
+  <section id="doctors" style="background:#fff"><div class="wrap">
+    <div class="section-head"><div><h2>أطباء لومينا</h2><p>فريق متخصص في علاج وتجميل الأسنان، مع متابعة واضحة قبل وبعد الجلسة.</p></div></div>
+    <div class="grid doctors" id="doctorsGrid"></div>
+  </div></section>
+
+
+  <section id="system" class="showcase"><div class="wrap showcase-grid">
+    <div class="showcase-copy reveal">
+      <span class="eyebrow"><i></i> لصاحب العيادة</span>
+      <h2>شوف النظام بيشتغل إزاي… قبل ما تتخيله عندك</h2>
+      <p class="lead">لومينا مش مجرد موقع شكله حلو. دي تجربة كاملة بتربط المريض بالاستقبال والدكتور والحسابات، وبتخلي يوم العيادة أهدى وأوضح.</p>
+      <div class="benefit-list">
+        <div class="benefit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2m0-12-2 2M8 16l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/></svg><div><b>غياب أقل ومواعيد أوضح</b><span>تأكيد فوري وتذكير واتساب قبل الموعد، بدل الاعتماد على المكالمات والذاكرة.</span></div></div>
+        <div class="benefit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17" r="3" stroke="currentColor" stroke-width="2"/></svg><div><b>ضغط أقل على الاستقبال</b><span>قائمة انتظار حية وحالات واضحة: مؤكد، وصل، داخل الجلسة، اكتمل.</span></div></div>
+        <div class="benefit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>أقساط وحسابات من غير لخبطة</b><span>كل مريض معروف دفع كام ولسه عليه كام، والتقارير جاهزة لصاحب العيادة.</span></div></div>
+      </div>
+      <button class="btn btn-dark" onclick="showView('admin')">جرّب لوحة الإدارة بنفسك</button>
+    </div>
+    <div class="system-shell reveal" aria-label="عرض تفاعلي لخطوات نظام إدارة العيادة">
+      <div class="system-top"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><b>لومينا — نظام تشغيل العيادة</b><span class="system-live">● مباشر</span></div>
+      <div class="system-tabs" role="tablist" aria-label="خطوات النظام">
+        <button class="system-tab active" role="tab" aria-selected="true" data-system-tab="booking">1 الحجز</button>
+        <button class="system-tab" role="tab" aria-selected="false" data-system-tab="queue">2 الاستقبال</button>
+        <button class="system-tab" role="tab" aria-selected="false" data-system-tab="reminder">3 التذكير</button>
+        <button class="system-tab" role="tab" aria-selected="false" data-system-tab="billing">4 الحسابات</button>
+      </div>
+      <div class="system-panel active" data-system-panel="booking">
+        <h3>المريض بيحجز وهو مرتاح</h3><p>بيختار الخدمة والدكتور والوقت المتاح فعليًا، وبياخد رقم حجز فورًا.</p>
+        <div class="mini-row"><div><b>تنظيف وتلميع</b><small>د. سارة النجار</small></div><span class="mini-pill">متاح</span></div>
+        <div class="mini-row"><div><b>اليوم — 5:00 م</b><small>تم حجز الوقت ومنع التكرار</small></div><span class="mini-pill gold">مؤكد</span></div>
+        <div class="mini-row"><div><b>رقم الحجز</b><small>يظهر للمريض والاستقبال في نفس اللحظة</small></div><span class="mini-pill">LUM-DEMO</span></div>
+        <div class="mini-progress" style="--w:88%"><i></i></div>
+      </div>
+      <div class="system-panel" data-system-panel="queue">
+        <h3>الاستقبال شايف اليوم كله</h3><p>من غير دفتر ولا أسئلة متكررة: مين وصل، مين داخل الجلسة، ومين دوره الجاي.</p>
+        <div class="mini-row"><div><b>سارة محمود</b><small>كشف وتشخيص</small></div><span class="mini-pill gold">في الانتظار</span></div>
+        <div class="mini-row"><div><b>محمود حسن</b><small>تنظيف وتلميع</small></div><span class="mini-pill">مؤكد</span></div>
+        <div class="mini-row"><div><b>أحمد عادل</b><small>زراعة أسنان</small></div><span class="mini-pill">قادم</span></div>
+        <div class="mini-progress" style="--w:74%"><i></i></div>
+      </div>
+      <div class="system-panel" data-system-panel="reminder">
+        <h3>تذكير يوصل قبل ما المريض ينسى</h3><p>رسالة واتساب جاهزة باسم المريض وموعدِه والدكتور ورقم الحجز.</p>
+        <div class="mini-row"><div><b>أهلًا سارة</b><small>بنفكرك بموعدك بكرة الساعة 5:00 م</small></div><span class="mini-pill">واتساب</span></div>
+        <div class="mini-row"><div><b>إعادة جدولة أسهل</b><small>المريض يرد على نفس المحادثة بدل ما يختفي</small></div><span class="mini-pill gold">متابعة</span></div>
+        <div class="mini-row"><div><b>حالات الغياب بتتسجل</b><small>عشان الإدارة تعرف المشكلة فين بالظبط</small></div><span class="mini-pill">تقرير</span></div>
+        <div class="mini-progress" style="--w:82%"><i></i></div>
+      </div>
+      <div class="system-panel" data-system-panel="billing">
+        <h3>كل جنيه معروف مكانه</h3><p>فواتير وأقساط وأرصدة متبقية وتقارير إيراد وخدمات في مكان واحد.</p>
+        <div class="mini-row"><div><b>تقويم أسنان</b><small>مدفوع 6,000 من 24,000 ج.م</small></div><span class="mini-pill gold">قسط</span></div>
+        <div class="mini-row"><div><b>زراعة أسنان</b><small>الرصيد المتبقي ظاهر في ملف المريض</small></div><span class="mini-pill">متابعة</span></div>
+        <div class="mini-row"><div><b>تقرير صاحب العيادة</b><small>إيراد، حجوزات، غياب، وأكتر خدمات مطلوبة</small></div><span class="mini-pill">لحظي</span></div>
+        <div class="mini-progress" style="--w:68%"><i></i></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="smile-lab"><div class="wrap smile-grid">
+    <div class="reveal">
+      <span class="eyebrow"><i></i> تجربة بصرية تفاعلية</span>
+      <h2 style="margin-top:16px">حرّك المؤشر… وشوف فرق الابتسامة</h2>
+      <p class="lead">قسم بصري يخلي الزائر يتخيل النتيجة ويكمّل تصفح، بدل ما يعدي على صور ثابتة ويمشي.</p>
+      <label for="smileRange"><b>درجة التحول التوضيحية</b></label>
+      <input class="smile-range" id="smileRange" type="range" min="8" max="92" value="55" aria-describedby="smileNote">
+      <p class="demo-note" id="smileNote">رسم توضيحي تجريبي وليس صورة مريض حقيقي أو وعدًا بنتيجة علاجية. النتيجة الفعلية تختلف حسب الحالة وخطة العلاج.</p>
+      <button class="btn btn-primary" onclick="openBooking('s3')">احجز تقييم ابتسامتك</button>
+    </div>
+    <div class="smile-visual reveal" id="smileVisual" aria-label="رسم توضيحي تفاعلي لتحول الابتسامة">
+      <span class="smile-tag before">قبل</span><span class="smile-tag after">بعد</span>
+      <div class="smile-layer smile-before"><svg viewBox="0 0 420 250" role="img" aria-label="ابتسامة قبل التحول التوضيحي"><path d="M72 62c58 72 218 72 276 0-18 88-72 132-138 132S90 150 72 62Z" fill="#fff7df" stroke="#b49a63" stroke-width="5"/><path d="M112 91v62M162 108v72M210 114v76M258 108v72M308 91v62" stroke="#d8c493" stroke-width="5" stroke-linecap="round"/><path d="M72 62c58 34 218 34 276 0" fill="none" stroke="#9a6b2f" stroke-width="7" stroke-linecap="round"/></svg></div>
+      <div class="smile-layer smile-after"><svg viewBox="0 0 420 250" role="img" aria-label="ابتسامة بعد التحول التوضيحي"><defs><linearGradient id="smileGrad" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eafff8"/><stop offset="1" stop-color="#fff6dc"/></linearGradient></defs><path d="M72 62c58 72 218 72 276 0-18 88-72 132-138 132S90 150 72 62Z" fill="url(#smileGrad)" stroke="#0f766e" stroke-width="5"/><path d="M112 91v62M162 108v72M210 114v76M258 108v72M308 91v62" stroke="#bfe8dc" stroke-width="5" stroke-linecap="round"/><path d="M72 62c58 34 218 34 276 0" fill="none" stroke="#c69a4a" stroke-width="7" stroke-linecap="round"/><path d="M338 38l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13ZM66 170l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#c69a4a"/></svg></div>
+      <div class="smile-divider" aria-hidden="true"></div>
+    </div>
+  </div></section>
+
+  <section id="why" class="why"><div class="wrap">
+    <div class="section-head"><div><h2>ليه تختار لومينا؟</h2><p style="color:#bfd2ca">تجربة هادية وواضحة من أول الحجز لحد انتهاء العلاج.</p></div></div>
+    <div class="grid features">
+      <article class="card"><div class="icon">◷</div><h3>مواعيد منظمة</h3><p class="meta">حجز أونلاين ومتابعة لحظية لقائمة الانتظار، من غير مكالمات متكررة.</p></article>
+      <article class="card"><div class="icon">✦</div><h3>خطة علاج واضحة</h3><p class="meta">شرح للخطوات والتكلفة قبل البدء، مع إمكانية تقسيط العلاجات الكبيرة.</p></article>
+      <article class="card"><div class="icon">⬢</div><h3>تعقيم صارم</h3><p class="meta">أدوات معقمة وإجراءات سلامة مطبقة في كل جلسة.</p></article>
+      <article class="card"><div class="icon">♡</div><h3>متابعة بعد الجلسة</h3><p class="meta">تذكير بالمواعيد وتعليمات العناية ومتابعة حالة المريض.</p></article>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="section-head"><div><h2>مرضانا بيقولوا إيه؟</h2><p>آراء تجريبية ضمن نموذج العرض.</p></div></div>
+    <div class="grid testimonials">
+      <article class="card"><div class="stars">★★★★★</div><p class="quote">“حجزت من الموبايل ودخلت في معادي تقريبًا من غير انتظار. الشرح كان واضح والتكلفة معروفة من الأول.”</p><b>سارة م.</b><div class="meta">تنظيف وتلميع</div></article>
+      <article class="card"><div class="stars">★★★★★</div><p class="quote">“تجربة الزراعة كانت منظمة، وكل جلسة وميعاد متابعة كانوا واضحين من البداية.”</p><b>أحمد ع.</b><div class="meta">زراعة أسنان</div></article>
+      <article class="card"><div class="stars">★★★★★</div><p class="quote">“المكان هادي ونضيف، وفكرة تقسيط التقويم سهلت عليا القرار جدًا.”</p><b>نورهان س.</b><div class="meta">تقويم أسنان</div></article>
+    </div>
+  </div></section>
+
+
+  <section style="padding-top:8px"><div class="wrap"><div class="owner-cta reveal">
+    <span class="eyebrow"><i></i> نموذج قابل للتخصيص بالكامل</span>
+    <h2 style="margin-top:18px">عايز نظام زي ده لعيادتك؟</h2>
+    <p>لومينا نموذج تجريبي من تصميم وتطوير Ahmed Fathy. نقدر نبنيه بهوية عيادتك وخدماتك وأطبائك وأسعارك، ونربطه باحتياجات التشغيل الحقيقية عندك.</p>
+    <div class="owner-actions">
+      <a class="btn btn-gold magnetic" href="https://wa.me/201035153618?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B4%D8%A7%D8%A8%D9%87%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener">كلّم أحمد على واتساب</a>
+      <a class="btn btn-ghost" href="https://ahmadfathi561-collab.github.io/ahmedfathy-portfolio/" target="_blank" rel="noopener">شوف أعمال أحمد فتحي</a>
+      <button class="btn btn-soft" onclick="showView('admin')">ادخل لوحة الإدارة</button>
+    </div>
+    <div class="owner-points"><span>هوية واسم عيادتك</span><span>حجز واستقبال</span><span>ملفات مرضى</span><span>فواتير وأقساط</span><span>تقارير تشغيل</span></div>
+  </div></div></section>
+
+  <section id="contact" style="padding-top:10px"><div class="wrap">
+    <div class="contact-grid">
+      <div class="card"><h2>تواصل معانا</h2><div class="contact-list">
+        <div class="contact-item"><span class="icon">⌖</span><div><b>العنوان</b><div class="meta">شارع التسعين، التجمع الخامس، القاهرة الجديدة — عنوان تجريبي</div></div></div>
+        <div class="contact-item"><span class="icon">☎</span><div><b>التليفون وواتساب</b><div class="meta" dir="ltr">0100 000 0000</div></div></div>
+        <div class="contact-item"><span class="icon">◷</span><div><b>مواعيد العمل</b><div class="meta">السبت إلى الخميس: 12 ظهرًا – 10 مساءً<br>الجمعة: إجازة</div></div></div>
+      </div><button class="btn btn-primary" style="margin-top:20px" onclick="openBooking()">احجز موعدك</button></div>
+      <div class="map"><div><div class="icon" style="margin:auto">⌖</div><h3>التجمع الخامس</h3><p class="meta">مكان العيادة في النسخة التجريبية.<br>في النسخة الحقيقية يتربط الموقع بخرائط جوجل.</p></div></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="adminView" class="hidden">
+  <div class="wrap admin-shell">
+    <div class="admin-head">
+      <div><span class="eyebrow"><i></i> لوحة تشغيل تجريبية</span><h2 style="margin-top:12px">إدارة عيادات لومينا</h2><p class="meta" id="adminDate"></p></div>
+      <div class="role-box"><label for="roleSelect"><b>الدخول كـ</b></label><select id="roleSelect" onchange="setRole(this.value)"><option value="owner">المالك</option><option value="reception">الاستقبال</option><option value="doctor">الدكتور</option></select><button class="btn btn-ghost btn-sm" onclick="showView('public')">الموقع العام</button></div>
+    </div>
+    <div class="admin-layout">
+      <aside class="sidebar" aria-label="أقسام لوحة الإدارة">
+        <button class="side-btn active" data-tab="overview" onclick="setTab('overview')">▦ نظرة عامة</button>
+        <button class="side-btn" data-tab="appointments" onclick="setTab('appointments')">◷ المواعيد</button>
+        <button class="side-btn" data-tab="patients" onclick="setTab('patients')">♡ المرضى</button>
+        <button class="side-btn" data-tab="billing" onclick="setTab('billing')">▤ الفواتير والأقساط</button>
+        <button class="side-btn" data-tab="manage" onclick="setTab('manage')">✦ الخدمات والأطباء</button>
+        <button class="side-btn" data-tab="reports" onclick="setTab('reports')">↗ التقارير</button>
+        <div class="side-note">البيانات محفوظة محليًا في المتصفح لهذا العرض. النسخة الإنتاجية تحتاج قاعدة بيانات وحسابات مستخدمين حقيقية.</div>
+      </aside>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+</main>
+
+<div class="mobile-book" aria-label="حجز سريع"><div><b>موعدك أقرب مما تتخيل</b><small id="mobileNextSlot">احجز أونلاين في أقل من دقيقة</small></div><button class="btn btn-gold btn-sm" onclick="openBooking()">احجز الآن</button></div>
+<footer><div class="wrap footer-grid"><div><b>عيادات لومينا</b><div>نموذج تجريبي لعرض نظام حجز وإدارة العيادات.</div></div><div>تصميم وتطوير: Ahmed Fathy — مواقع وحلول رقمية</div></div></footer>
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const KEY='luminaClinicDemoV1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>new Intl.NumberFormat('ar-EG').format(n)+' ج.م';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const parseDate=s=>new Date(s+'T12:00:00');
+const fmtDate=s=>new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(parseDate(s));
+const fmtShort=s=>new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(parseDate(s));
+const timeLabel=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'م':'ص';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const uid=p=>p+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusMap={confirmed:['مؤكد','st-confirmed'],waiting:['في الانتظار','st-waiting'],session:['داخل الجلسة','st-session'],completed:['اكتمل','st-completed'],cancelled:['ملغي','st-cancelled'],noshow:['لم يحضر','st-noshow']};
+const transitions={confirmed:['waiting','cancelled','noshow'],waiting:['session','cancelled','noshow'],session:['completed'],completed:[],cancelled:[],noshow:[]};
+const actionLabels={waiting:'تسجيل وصول',session:'بدء الجلسة',completed:'إنهاء الجلسة',cancelled:'إلغاء',noshow:'لم يحضر'};
+
+function seed(){
+  const today=new Date(); today.setHours(12,0,0,0);
+  const services=[
+    {id:'s1',name:'كشف وتشخيص',desc:'فحص شامل وخطة علاج واضحة مع أشعة عند الحاجة.',price:400,duration:30,active:true,icon:'◎'},
+    {id:'s2',name:'تنظيف وتلميع',desc:'إزالة الجير والتصبغات وتلميع الأسنان لجلسة واحدة.',price:900,duration:45,active:true,icon:'✦'},
+    {id:'s3',name:'تبييض الأسنان',desc:'تبييض احترافي داخل العيادة لنتيجة أفتح بشكل طبيعي.',price:3500,duration:60,active:true,icon:'☀'},
+    {id:'s4',name:'حشو تجميلي',desc:'حشوات بلون الأسنان لعلاج التسوس واستعادة الشكل الطبيعي.',price:1500,duration:45,active:true,icon:'⬢'},
+    {id:'s5',name:'زراعة الأسنان',desc:'تعويض الأسنان المفقودة بخطة علاج ومتابعة على مراحل.',price:18000,duration:60,active:true,icon:'⬣'},
+    {id:'s6',name:'تقويم الأسنان',desc:'تقويم معدني أو شفاف مع متابعة شهرية وخطة دفع مرنة.',price:24000,duration:45,active:true,icon:'⌒'}
+  ];
+  const doctors=[
+    {id:'d1',name:'د. سارة النجار',title:'استشاري طب وتجميل الأسنان',initials:'س ن',days:[6,0,1,2,3,4],start:'12:00',end:'20:00',active:true,services:['s1','s2','s3','s4']},
+    {id:'d2',name:'د. عمر الشريف',title:'أخصائي زراعة وتركيبات الأسنان',initials:'ع ش',days:[6,0,2,3,4],start:'13:00',end:'21:00',active:true,services:['s1','s4','s5']},
+    {id:'d3',name:'د. مريم خالد',title:'أخصائي تقويم الأسنان',initials:'م خ',days:[0,1,3,4],start:'12:00',end:'19:00',active:true,services:['s1','s6']}
+  ];
+  const patients=[
+    {id:'p1',name:'سارة محمود',phone:'01012345678',age:29,notes:'حساسية بسيطة من البنج الموضعي.',created:iso(addDays(today,-40))},
+    {id:'p2',name:'أحمد عادل',phone:'01123456789',age:41,notes:'مريض سكر — متابعة قبل الجراحة.',created:iso(addDays(today,-32))},
+    {id:'p3',name:'نورهان سامي',phone:'01234567890',age:24,notes:'تقويم شفاف، مراجعة شهرية.',created:iso(addDays(today,-25))},
+    {id:'p4',name:'محمود حسن',phone:'01556789012',age:36,notes:'لا توجد ملاحظات طبية مهمة.',created:iso(addDays(today,-18))},
+    {id:'p5',name:'ريم عبد الله',phone:'01098765432',age:31,notes:'تفضل المواعيد المسائية.',created:iso(addDays(today,-12))},
+    {id:'p6',name:'كريم وليد',phone:'01187654321',age:27,notes:'ألم في الضرس السفلي الأيمن.',created:iso(addDays(today,-6))}
+  ];
+  const A=(id,off,time,pid,did,sid,status,notes='')=>({id,ref:'LUM-'+id.toUpperCase(),date:iso(addDays(today,off)),time,patientId:pid,doctorId:did,serviceId:sid,status,notes,createdAt:new Date().toISOString()});
+  const appointments=[
+    A('a101',-9,'13:00','p1','d1','s2','completed'),A('a102',-7,'15:00','p2','d2','s5','completed'),A('a103',-5,'14:00','p3','d3','s6','completed'),
+    A('a104',-3,'16:00','p4','d1','s4','completed'),A('a105',-2,'13:30','p5','d1','s3','noshow'),A('a106',-1,'17:00','p6','d2','s1','completed'),
+    A('a201',0,'12:00','p1','d1','s1','waiting'),A('a202',0,'13:00','p4','d1','s2','confirmed'),A('a203',0,'14:00','p2','d2','s5','confirmed'),
+    A('a204',0,'15:30','p3','d3','s6','confirmed'),A('a205',0,'17:00','p5','d1','s3','confirmed'),A('a206',0,'18:30','p6','d2','s4','confirmed'),
+    A('a301',1,'12:30','p5','d1','s2','confirmed'),A('a302',1,'15:00','p2','d2','s1','confirmed'),A('a303',2,'13:00','p3','d3','s6','confirmed'),
+    A('a304',3,'16:00','p1','d1','s4','confirmed'),A('a305',5,'14:00','p6','d2','s5','confirmed')
+  ];
+  const invoices=[
+    {id:'inv1',patientId:'p1',title:'تنظيف وتلميع',total:900,paid:900,date:iso(addDays(today,-9)),payments:[{amount:900,date:iso(addDays(today,-9)),method:'كارت'}]},
+    {id:'inv2',patientId:'p2',title:'زراعة أسنان — مرحلة أولى',total:18000,paid:9000,date:iso(addDays(today,-7)),payments:[{amount:9000,date:iso(addDays(today,-7)),method:'تحويل'}]},
+    {id:'inv3',patientId:'p3',title:'تقويم أسنان',total:24000,paid:6000,date:iso(addDays(today,-5)),payments:[{amount:6000,date:iso(addDays(today,-5)),method:'كاش'}]},
+    {id:'inv4',patientId:'p4',title:'حشو تجميلي',total:1500,paid:1500,date:iso(addDays(today,-3)),payments:[{amount:1500,date:iso(addDays(today,-3)),method:'كارت'}]},
+    {id:'inv5',patientId:'p6',title:'كشف وتشخيص',total:400,paid:400,date:iso(addDays(today,-1)),payments:[{amount:400,date:iso(addDays(today,-1)),method:'كاش'}]}
+  ];
+  return {services,doctors,patients,appointments,invoices,role:'owner',tab:'overview'};
+}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+if(!state.services||!state.appointments)state=seed();
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+save();
+const service=id=>state.services.find(x=>x.id===id);
+const doctor=id=>state.doctors.find(x=>x.id===id);
+const patient=id=>state.patients.find(x=>x.id===id);
+const activeAppointments=()=>state.appointments.filter(a=>!['cancelled','noshow'].includes(a.status));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+function showView(v){
+  $('#publicView').classList.toggle('hidden',v!=='public');
+  $('#adminView').classList.toggle('hidden',v!=='admin');
+  if(v==='admin')renderAdmin();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPublic(){
+  $('#servicesGrid').innerHTML=state.services.filter(s=>s.active).map(s=>`
+    <article class="card service-card"><div class="icon" aria-hidden="true">${s.icon}</div><h3>${esc(s.name)}</h3><p class="meta">${esc(s.desc)}</p>
+    <div class="price-row"><div><div class="meta">يبدأ من</div><span class="price">${money(s.price)}</span></div><span class="tag">${s.duration} دقيقة</span></div>
+    <button class="btn btn-soft" onclick="openBooking('${s.id}')">احجز الخدمة</button></article>`).join('')||'<div class="empty">لا توجد خدمات متاحة حاليًا.</div>';
+  $('#doctorsGrid').innerHTML=state.doctors.filter(d=>d.active).map(d=>`
+    <article class="card doctor-card"><div class="avatar">${esc(d.initials)}</div><h3>${esc(d.name)}</h3><p class="meta">${esc(d.title)}</p>
+    <span class="tag">${d.services.map(id=>service(id)?.name).filter(Boolean).join(' • ')}</span>
+    <div style="margin-top:16px"><button class="btn btn-ghost btn-sm" onclick="openBooking(null,'${d.id}')">احجز مع ${esc(d.name.split(' ')[1]||'الدكتور')}</button></div></article>`).join('');
+  const next=findNextSlot();
+  $('#nextSlotText').textContent=next?fmtShort(next.date)+' — '+timeLabel(next.time):'لا توجد مواعيد قريبة';
+}
+function minutes(t){const[h,m]=t.split(':').map(Number);return h*60+m}
+function timeFromMinutes(m){return pad(Math.floor(m/60))+':'+pad(m%60)}
+function overlaps(date,time,duration,doctorId,ignoreId){
+  const start=minutes(time),end=start+duration;
+  return activeAppointments().some(a=>a.id!==ignoreId&&a.date===date&&a.doctorId===doctorId&&start<minutes(a.time)+(service(a.serviceId)?.duration||30)&&end>minutes(a.time));
+}
+function slotsFor(serviceId,doctorId,date){
+  const s=service(serviceId),d=doctor(doctorId); if(!s||!d||!d.active||!s.active)return[];
+  const day=parseDate(date).getDay(); if(!d.days.includes(day))return[];
+  const now=new Date(),isToday=date===iso(now),out=[];
+  for(let m=minutes(d.start);m+s.duration<=minutes(d.end);m+=30){
+    const t=timeFromMinutes(m);
+    if(isToday&&m<=now.getHours()*60+now.getMinutes()+30)continue;
+    if(!overlaps(date,t,s.duration,doctorId))out.push(t);
+  }
+  return out;
+}
+function findNextSlot(){
+  for(let i=0;i<14;i++){const date=iso(addDays(new Date(),i));
+    for(const d of state.doctors.filter(x=>x.active))for(const sid of d.services){const slots=slotsFor(sid,d.id,date);if(slots.length)return{date,time:slots[0]}}
+  }return null;
+}
+/* Booking */
+let booking={serviceId:null,doctorId:null,date:null,time:null};
+function openBooking(serviceId,doctorId){
+  booking={serviceId:serviceId||state.services.find(s=>s.active)?.id,doctorId:doctorId||null,date:null,time:null};
+  if(!booking.doctorId)booking.doctorId=state.doctors.find(d=>d.active&&d.services.includes(booking.serviceId))?.id;
+  renderBooking();
+}
+function closeModal(){$('#modalRoot').innerHTML=''}
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`}
+function renderBooking(error=''){
+  const dates=[...Array(14)].map((_,i)=>addDays(new Date(),i));
+  if(!booking.date)booking.date=iso(dates.find(d=>slotsFor(booking.serviceId,booking.doctorId,iso(d)).length)||dates[0]);
+  const slots=slotsFor(booking.serviceId,booking.doctorId,booking.date);
+  if(booking.time&&!slots.includes(booking.time))booking.time=null;
+  modal(`
+  <div class="modal-head"><div><h2>احجز موعدك</h2><p class="meta">اختار الخدمة والدكتور والوقت المناسب.</p></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+  <div class="steps"><div class="step active">الخدمة والدكتور</div><div class="step active">اليوم والوقت</div><div class="step">بياناتك</div></div>
+  <h3>1) الخدمة</h3><div class="choice-grid" style="margin-bottom:18px">
+    ${state.services.filter(s=>s.active).map(s=>`<button class="choice ${booking.serviceId===s.id?'selected':''}" onclick="pickService('${s.id}')">${esc(s.name)}<small>${money(s.price)} • ${s.duration} دقيقة</small></button>`).join('')}
+  </div>
+  <h3>2) الدكتور</h3><div class="choice-grid" style="margin-bottom:18px">
+    ${state.doctors.filter(d=>d.active).map(d=>{const ok=d.services.includes(booking.serviceId);return`<button class="choice ${booking.doctorId===d.id?'selected':''}" ${ok?'':'disabled'} onclick="pickDoctor('${d.id}')">${esc(d.name)}<small>${ok?esc(d.title):'غير متاح لهذه الخدمة'}</small></button>`}).join('')}
+  </div>
+  <h3>3) اليوم</h3><div class="date-grid" style="margin-bottom:18px">
+    ${dates.map(d=>{const ds=iso(d),has=slotsFor(booking.serviceId,booking.doctorId,ds).length;return`<button class="choice date-btn ${booking.date===ds?'selected':''}" ${has?'':'disabled'} onclick="pickDate('${ds}')"><small>${new Intl.DateTimeFormat('ar-EG',{weekday:'short'}).format(d)}</small><b>${d.getDate()}</b><small>${new Intl.DateTimeFormat('ar-EG',{month:'short'}).format(d)}</small></button>`}).join('')}
+  </div>
+  <h3>4) الوقت المتاح</h3>
+  ${slots.length?`<div class="slot-grid">${slots.map(t=>`<button class="choice slot ${booking.time===t?'selected':''}" onclick="pickTime('${t}')">${timeLabel(t)}</button>`).join('')}</div>`:'<div class="empty">لا توجد مواعيد متاحة في هذا اليوم. اختر يومًا آخر.</div>'}
+  <form id="bookingForm" style="margin-top:22px" novalidate>
+    <h3>5) بياناتك</h3>
+    <div class="form-grid">
+      <div class="field"><label for="bkName">الاسم بالكامل</label><input class="input" id="bkName" autocomplete="name" placeholder="مثال: أحمد محمد"></div>
+      <div class="field"><label for="bkPhone">رقم الموبايل</label><input class="input" id="bkPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:left"></div>
+      <div class="field full"><label for="bkNotes">ملاحظات اختيارية</label><textarea class="input" id="bkNotes" rows="2" placeholder="أي ألم أو ملاحظة تحب الدكتور يعرفها؟"></textarea></div>
+    </div>
+    <div class="error" id="bkError">${esc(error)}</div>
+    <div class="summary"><b>ملخص الحجز</b><span>${esc(service(booking.serviceId)?.name||'')} مع ${esc(doctor(booking.doctorId)?.name||'')}</span><span>${fmtDate(booking.date)}${booking.time?' — '+timeLabel(booking.time):' — اختر الوقت'}</span><span>السعر الاسترشادي: ${money(service(booking.serviceId)?.price||0)}</span></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" type="submit">تأكيد الحجز</button>
+  </form>`);
+  $('#bookingForm').onsubmit=submitBooking;
+}
+function pickService(id){booking.serviceId=id;booking.time=null;if(!doctor(booking.doctorId)?.services.includes(id))booking.doctorId=state.doctors.find(d=>d.active&&d.services.includes(id))?.id;booking.date=null;renderBooking()}
+function pickDoctor(id){booking.doctorId=id;booking.time=null;booking.date=null;renderBooking()}
+function pickDate(d){booking.date=d;booking.time=null;renderBooking()}
+function pickTime(t){booking.time=t;renderBooking();setTimeout(()=>$('#bkName')?.focus(),30)}
+function validEgyptPhone(p){return /^01[0125]\d{8}$/.test(p.replace(/[\s-]/g,''))}
+function submitBooking(e){
+  e.preventDefault();
+  const name=$('#bkName').value.trim(),phone=$('#bkPhone').value.replace(/[\s-]/g,''),notes=$('#bkNotes').value.trim();
+  const err=$('#bkError');
+  if(!booking.time){err.textContent='اختر وقتًا متاحًا أولًا.';return}
+  if(name.length<3){err.textContent='اكتب الاسم بالكامل.';return}
+  if(!validEgyptPhone(phone)){err.textContent='اكتب رقم موبايل مصري صحيح يبدأ بـ 010 أو 011 أو 012 أو 015.';return}
+  const s=service(booking.serviceId);
+  if(overlaps(booking.date,booking.time,s.duration,booking.doctorId)){err.textContent='الوقت ده اتحجز للتو. اختر وقتًا آخر.';booking.time=null;renderBooking('الوقت ده اتحجز للتو. اختر وقتًا آخر.');return}
+  let p=state.patients.find(x=>x.phone===phone);
+  if(!p){p={id:uid('p').toLowerCase(),name,phone,age:'',notes:'',created:iso(new Date())};state.patients.unshift(p)}
+  const appt={id:uid('a').toLowerCase(),ref:uid('LUM'),date:booking.date,time:booking.time,patientId:p.id,doctorId:booking.doctorId,serviceId:booking.serviceId,status:'confirmed',notes,createdAt:new Date().toISOString()};
+  state.appointments.push(appt);save();renderPublic();
+  modal(`<div style="text-align:center;padding:12px 4px"><div class="success-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h2>تم تأكيد حجزك</h2><p class="meta">هنستناك في عيادات لومينا. احتفظ برقم الحجز.</p><div class="ref">${appt.ref}</div>
+  <div class="summary" style="text-align:right;margin:18px 0"><span><b>${esc(p.name)}</b> — ${esc(s.name)}</span><span>${esc(doctor(booking.doctorId).name)}</span><span>${fmtDate(appt.date)} — ${timeLabel(appt.time)}</span></div>
+  <div class="actions" style="justify-content:center"><a class="btn btn-primary" target="_blank" rel="noopener" href="${whatsappLink(appt)}">إرسال تذكير واتساب</a><button class="btn btn-ghost" onclick="closeModal();showView('admin')">شوفه في لوحة الإدارة</button></div></div>`);
+  toast('تم إنشاء الحجز بنجاح');
+}
+function whatsappLink(a){
+  const p=patient(a.patientId),d=doctor(a.doctorId),s=service(a.serviceId);
+  const phone='20'+p.phone.replace(/^0/,'');
+  const text=`أهلًا ${p.name}، بنفكرك بموعدك في عيادات لومينا يوم ${fmtDate(a.date)} الساعة ${timeLabel(a.time)} مع ${d.name} لخدمة ${s.name}. رقم الحجز: ${a.ref}. لو محتاج تغير الموعد رد علينا هنا.`;
+  return 'https://wa.me/'+phone+'?text='+encodeURIComponent(text);
+}
+/* Admin */
+let filters={q:'',status:'all',date:'all'};
+function setRole(r){state.role=r;save();renderAdmin();toast('تم التبديل إلى وضع '+(r==='owner'?'المالك':r==='doctor'?'الدكتور':'الاستقبال'))}
+function setTab(t){state.tab=t;save();renderAdmin()}
+function visibleAppointments(){
+  let list=[...state.appointments].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if(state.role==='doctor')list=list.filter(a=>a.doctorId==='d1');
+  return list;
+}
+function can(tab){
+  if(state.role==='owner')return true;
+  if(state.role==='reception')return ['overview','appointments','patients','billing'].includes(tab);
+  return ['overview','appointments','patients'].includes(tab);
+}
+function renderAdmin(){
+  $('#roleSelect').value=state.role;
+  $('#adminDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+(state.role==='doctor'?' — عرض مواعيد د. سارة النجار':'');
+  $$('.side-btn').forEach(b=>{b.classList.toggle('active',b.dataset.tab===state.tab);b.classList.toggle('hidden',!can(b.dataset.tab))});
+  if(!can(state.tab))state.tab='overview';
+  const views={overview:viewOverview,appointments:viewAppointments,patients:viewPatients,billing:viewBilling,manage:viewManage,reports:viewReports};
+  $('#adminContent').innerHTML=views[state.tab]();
+}
+function statusBadge(s){return`<span class="status ${statusMap[s][1]}">${statusMap[s][0]}</span>`}
+function apptActions(a){
+  const btns=(transitions[a.status]||[]).map(s=>`<button class="btn ${s==='cancelled'?'btn-danger':'btn-soft'} btn-sm" onclick="changeStatus('${a.id}','${s}')">${actionLabels[s]}</button>`).join('');
+  return`<div class="actions">${btns}<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${whatsappLink(a)}">تذكير واتساب</a></div>`;
+}
+function viewOverview(){
+  const today=iso(new Date()),list=visibleAppointments(),todays=list.filter(a=>a.date===today);
+  const revenue=state.invoices.reduce((sum,i)=>sum+i.paid,0);
+  const outstanding=state.invoices.reduce((sum,i)=>sum+(i.total-i.paid),0);
+  const upcoming=list.filter(a=>a.date>=today&&a.status==='confirmed').length;
+  const waiting=todays.filter(a=>a.status==='waiting').length;
+  return`
+  <div class="grid kpis">
+    <div class="card kpi"><small>مواعيد اليوم</small><strong>${todays.filter(a=>a.status!=='cancelled').length}</strong><span>${waiting} في الانتظار الآن</span></div>
+    <div class="card kpi"><small>حجوزات قادمة مؤكدة</small><strong>${upcoming}</strong><span>خلال الأيام الجاية</span></div>
+    <div class="card kpi"><small>إجمالي المحصّل</small><strong>${money(revenue)}</strong><span>من الفواتير المسجلة</span></div>
+    <div class="card kpi"><small>مبالغ متبقية</small><strong>${money(outstanding)}</strong><span>أقساط وأرصدة مفتوحة</span></div>
+  </div>
+  <div class="two-col">
+    <section class="panel"><div class="panel-head"><div><h3>قائمة انتظار ومواعيد اليوم</h3><p class="meta">${fmtDate(today)}</p></div><button class="btn btn-primary btn-sm" onclick="openBooking()">حجز جديد</button></div>
+      ${todays.length?`<div class="queue">${todays.map(a=>`<div class="queue-item"><div class="time-box">${timeLabel(a.time)}</div><div><b>${esc(patient(a.patientId)?.name)}</b> ${statusBadge(a.status)}<div class="meta">${esc(service(a.serviceId)?.name)} • ${esc(doctor(a.doctorId)?.name)} • ${a.ref}</div></div>${apptActions(a)}</div>`).join('')}</div>`:'<div class="empty">لا توجد مواعيد اليوم.</div>'}
+    </section>
+    <section class="panel"><div class="panel-head"><h3>أقرب المواعيد القادمة</h3></div>
+      ${list.filter(a=>a.date>today&&a.status==='confirmed').slice(0,6).map(a=>`<div style="padding:11px 0;border-bottom:1px solid #edf2ef"><b>${esc(patient(a.patientId)?.name)}</b><div class="meta">${fmtShort(a.date)} — ${timeLabel(a.time)} • ${esc(service(a.serviceId)?.name)}</div></div>`).join('')||'<div class="empty">لا توجد مواعيد قادمة.</div>'}
+      <button class="btn btn-soft" style="width:100%;margin-top:16px" onclick="setTab('appointments')">عرض كل المواعيد</button>
+    </section>
+  </div>`;
+}
+function viewAppointments(){
+  let list=visibleAppointments();
+  if(filters.status!=='all')list=list.filter(a=>a.status===filters.status);
+  if(filters.date==='today')list=list.filter(a=>a.date===iso(new Date()));
+  if(filters.date==='upcoming')list=list.filter(a=>a.date>=iso(new Date()));
+  if(filters.q){const q=filters.q.trim();list=list.filter(a=>(patient(a.patientId)?.name+' '+patient(a.patientId)?.phone+' '+a.ref+' '+service(a.serviceId)?.name).includes(q))}
+  return`<section class="panel"><div class="panel-head"><div><h3>المواعيد</h3><p class="meta">ابحث وفلتر وغيّر حالة الموعد خطوة بخطوة.</p></div><button class="btn btn-primary btn-sm" onclick="openBooking()">حجز جديد</button></div>
+  <div class="toolbar" style="margin-bottom:16px">
+    <input class="input" style="max-width:280px" aria-label="بحث في المواعيد" placeholder="ابحث بالاسم أو الموبايل أو رقم الحجز" value="${esc(filters.q)}" oninput="filters.q=this.value;renderAdmin();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+    <select class="input" style="max-width:190px" aria-label="فلترة بالحالة" onchange="filters.status=this.value;renderAdmin()"><option value="all">كل الحالات</option>${Object.entries(statusMap).map(([k,v])=>`<option value="${k}" ${filters.status===k?'selected':''}>${v[0]}</option>`).join('')}</select>
+    <select class="input" style="max-width:190px" aria-label="فلترة بالتاريخ" onchange="filters.date=this.value;renderAdmin()"><option value="all" ${filters.date==='all'?'selected':''}>كل التواريخ</option><option value="today" ${filters.date==='today'?'selected':''}>اليوم</option><option value="upcoming" ${filters.date==='upcoming'?'selected':''}>القادمة</option></select>
+  </div>
+  ${list.length?`<div class="table-wrap"><table class="table"><thead><tr><th>الموعد</th><th>المريض</th><th>الخدمة والدكتور</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+  ${list.map(a=>`<tr><td><b>${fmtShort(a.date)}</b><div class="meta">${timeLabel(a.time)} • ${a.ref}</div></td><td><b>${esc(patient(a.patientId)?.name)}</b><div class="meta" dir="ltr" style="text-align:right">${esc(patient(a.patientId)?.phone)}</div></td><td>${esc(service(a.serviceId)?.name)}<div class="meta">${esc(doctor(a.doctorId)?.name)}</div></td><td>${statusBadge(a.status)}</td><td>${apptActions(a)}</td></tr>`).join('')}
+  </tbody></table></div>`:'<div class="empty">لا توجد مواعيد مطابقة للبحث أو الفلاتر.</div>'}</section>`;
+}
+function confirmAction(title,text,okLabel,fn){
+  window._confirmFn=fn;
+  modal(`<div class="modal-head"><div><h2>${title}</h2><p class="meta">${text}</p></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+  <div class="actions" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeModal()">رجوع</button><button class="btn btn-danger" onclick="window._confirmFn();closeModal()">${okLabel}</button></div>`);
+}
+function changeStatus(id,next){
+  const a=state.appointments.find(x=>x.id===id);if(!a)return;
+  if(!(transitions[a.status]||[]).includes(next)){toast('الانتقال ده غير مسموح من الحالة الحالية');return}
+  const apply=()=>{a.status=next;save();renderAdmin();renderPublic();toast('تم تحديث حالة الموعد إلى '+statusMap[next][0])};
+  if(next==='cancelled')confirmAction('إلغاء الموعد؟','هيتم إلغاء حجز '+patient(a.patientId).name+' يوم '+fmtShort(a.date)+' الساعة '+timeLabel(a.time)+'.','تأكيد الإلغاء',apply);
+  else apply();
+}
+function patientBalance(pid){return state.invoices.filter(i=>i.patientId===pid).reduce((s,i)=>s+(i.total-i.paid),0)}
+function viewPatients(){
+  return`<section class="panel"><div class="panel-head"><div><h3>ملفات المرضى</h3><p class="meta">اضغط على أي مريض لعرض زياراته وملاحظاته ورصيده.</p></div><button class="btn btn-primary btn-sm" onclick="addPatientForm()">إضافة مريض</button></div>
+  ${state.patients.length?`<div class="grid patient-grid">${state.patients.map(p=>{const visits=state.appointments.filter(a=>a.patientId===p.id),bal=patientBalance(p.id);return`<article class="card patient-card" tabindex="0" onclick="patientDetail('${p.id}')" onkeydown="if(event.key==='Enter')patientDetail('${p.id}')"><h3>${esc(p.name)}</h3><div class="meta" dir="ltr" style="text-align:right">${esc(p.phone)}</div><div class="meta">${visits.length} موعد مسجل • آخر زيارة: ${visits.length?fmtShort(visits.map(v=>v.date).sort().at(-1)):'—'}</div><div style="margin-top:10px">${bal>0?`<span class="balance">متبقي ${money(bal)}</span>`:'<span class="paid">لا يوجد رصيد متبقي</span>'}</div></article>`}).join('')}</div>`:'<div class="empty">لا يوجد مرضى بعد.</div>'}</section>`;
+}
+function patientDetail(id){
+  const p=patient(id),visits=state.appointments.filter(a=>a.patientId===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  modal(`<div class="modal-head"><div><h2>${esc(p.name)}</h2><p class="meta"><span dir="ltr">${esc(p.phone)}</span>${p.age?' • '+p.age+' سنة':''}</p></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+  <div class="summary" style="margin-bottom:16px"><span><b>ملاحظات طبية:</b> ${esc(p.notes||'لا توجد ملاحظات.')}</span><span><b>الرصيد المتبقي:</b> ${money(patientBalance(id))}</span></div>
+  <h3>سجل الزيارات والمواعيد</h3>
+  ${visits.length?visits.map(a=>`<div style="display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #edf2ef"><div><b>${esc(service(a.serviceId)?.name)}</b><div class="meta">${fmtDate(a.date)} — ${timeLabel(a.time)} • ${esc(doctor(a.doctorId)?.name)}${a.notes?' • '+esc(a.notes):''}</div></div>${statusBadge(a.status)}</div>`).join(''):'<div class="empty">لا توجد زيارات مسجلة.</div>'}
+  <form id="noteForm" style="margin-top:18px"><div class="field"><label for="patientNote">إضافة ملاحظة</label><textarea class="input" id="patientNote" rows="2" placeholder="اكتب ملاحظة للزيارة أو خطة العلاج"></textarea></div>
+  <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn btn-ghost" type="button" onclick="closeModal()">إغلاق</button><button class="btn btn-primary" type="submit">حفظ الملاحظة</button></div></form>`);
+  $('#noteForm').onsubmit=e=>{e.preventDefault();const v=$('#patientNote').value.trim();if(!v)return;p.notes=(p.notes?p.notes+' ':'')+v;save();toast('تم حفظ الملاحظة');patientDetail(id)};
+}
+function addPatientForm(){
+  modal(`<div class="modal-head"><div><h2>إضافة مريض</h2><p class="meta">بيانات أساسية لفتح ملف جديد.</p></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+  <form id="patientForm" novalidate><div class="form-grid">
+  <div class="field"><label for="npName">الاسم بالكامل</label><input class="input" id="npName" autocomplete="name"></div>
+  <div class="field"><label for="npPhone">رقم الموبايل</label><input class="input" id="npPhone" inputmode="tel" dir="ltr" style="text-align:left" placeholder="01xxxxxxxxx"></div>
+  <div class="field"><label for="npAge">السن</label><input class="input" id="npAge" type="number" min="1" max="120"></div>
+  <div class="field"><label for="npNotes">ملاحظات</label><input class="input" id="npNotes"></div></div>
+  <div class="error" id="npError"></div><button class="btn btn-primary" style="width:100%">حفظ المريض</button></form>`);
+  $('#patientForm').onsubmit=e=>{e.preventDefault();const name=$('#npName').value.trim(),phone=$('#npPhone').value.replace(/[\s-]/g,'');
+    if(name.length<3||!validEgyptPhone(phone)){$('#npError').textContent='اكتب اسمًا صحيحًا ورقم موبايل مصري صحيح.';return}
+    if(state.patients.some(p=>p.phone===phone)){$('#npError').textContent='رقم الموبايل مسجل لمريض آخر بالفعل.';return}
+    state.patients.unshift({id:uid('p').toLowerCase(),name,phone,age:$('#npAge').value,notes:$('#npNotes').value.trim(),created:iso(new Date())});save();closeModal();renderAdmin();toast('تمت إضافة المريض')};
+}
+function viewBilling(){
+  const total=state.invoices.reduce((s,i)=>s+i.total,0),paid=state.invoices.reduce((s,i)=>s+i.paid,0);
+  return`<div class="grid kpis" style="grid-template-columns:repeat(3,1fr)"><div class="card kpi"><small>إجمالي الفواتير</small><strong>${money(total)}</strong></div><div class="card kpi"><small>المحصّل</small><strong>${money(paid)}</strong></div><div class="card kpi"><small>المتبقي</small><strong>${money(total-paid)}</strong></div></div>
+  <section class="panel"><div class="panel-head"><div><h3>الفواتير والأقساط</h3><p class="meta">سجّل دفعات جزئية وتابع الرصيد المتبقي لكل مريض.</p></div></div>
+  ${state.invoices.length?`<div class="table-wrap"><table class="table"><thead><tr><th>المريض / البند</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>إجراء</th></tr></thead><tbody>
+  ${state.invoices.map(i=>{const bal=i.total-i.paid;return`<tr><td><b>${esc(patient(i.patientId)?.name)}</b><div class="meta">${esc(i.title)} • ${fmtShort(i.date)}</div></td><td>${money(i.total)}</td><td class="paid">${money(i.paid)}</td><td>${bal>0?`<span class="balance">${money(bal)}</span>`:'<span class="paid">مسدد بالكامل</span>'}</td><td>${bal>0?`<button class="btn btn-soft btn-sm" onclick="paymentForm('${i.id}')">تسجيل دفعة</button>`:'—'}</td></tr>`}).join('')}
+  </tbody></table></div>`:'<div class="empty">لا توجد فواتير بعد.</div>'}</section>`;
+}
+function paymentForm(id){
+  const inv=state.invoices.find(i=>i.id===id),bal=inv.total-inv.paid;
+  modal(`<div class="modal-head"><div><h2>تسجيل دفعة</h2><p class="meta">${esc(patient(inv.patientId).name)} — ${esc(inv.title)}<br>المتبقي: ${money(bal)}</p></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+  <form id="payForm" novalidate><div class="form-grid">
+  <div class="field"><label for="payAmount">المبلغ</label><input class="input" id="payAmount" type="number" min="1" max="${bal}" value="${bal}"></div>
+  <div class="field"><label for="payMethod">طريقة الدفع</label><select class="input" id="payMethod"><option>كاش</option><option>كارت</option><option>تحويل</option><option>محفظة إلكترونية</option></select></div></div>
+  <div class="error" id="payError"></div><button class="btn btn-primary" style="width:100%">حفظ الدفعة</button></form>`);
+  $('#payForm').onsubmit=e=>{e.preventDefault();const amt=Number($('#payAmount').value);
+    if(!amt||amt<=0||amt>bal){$('#payError').textContent='اكتب مبلغًا أكبر من صفر ولا يتجاوز الرصيد المتبقي.';return}
+    inv.paid+=amt;inv.payments.push({amount:amt,date:iso(new Date()),method:$('#payMethod').value});save();closeModal();renderAdmin();toast('تم تسجيل الدفعة بنجاح')};
+}
+function viewManage(){
+  return`<div class="two-col">
+  <section class="panel"><div class="panel-head"><h3>الخدمات</h3></div>
+  ${state.services.map(s=>`<div style="display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #edf2ef"><div><b>${esc(s.name)}</b><div class="meta">${money(s.price)} • ${s.duration} دقيقة</div></div><label class="toggle" aria-label="تفعيل خدمة ${esc(s.name)}"><input type="checkbox" ${s.active?'checked':''} onchange="toggleService('${s.id}',this.checked)"><span></span></label></div>`).join('')}
+  </section>
+  <section class="panel"><div class="panel-head"><h3>الأطباء</h3></div>
+  ${state.doctors.map(d=>`<div style="display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #edf2ef"><div><b>${esc(d.name)}</b><div class="meta">${esc(d.title)}<br>${timeLabel(d.start)} – ${timeLabel(d.end)}</div></div><label class="toggle" aria-label="تفعيل ${esc(d.name)}"><input type="checkbox" ${d.active?'checked':''} onchange="toggleDoctor('${d.id}',this.checked)"><span></span></label></div>`).join('')}
+  <div class="empty" style="margin-top:18px"><b>إعادة تعيين بيانات العرض</b><p class="meta">يرجع المرضى والمواعيد والفواتير للبيانات التجريبية الأصلية.</p><button class="btn btn-danger" onclick="resetDemo()">إعادة تعيين الديمو</button></div>
+  </section></div>`;
+}
+function toggleService(id,v){service(id).active=v;save();renderPublic();toast(v?'تم تفعيل الخدمة':'تم إيقاف الخدمة مؤقتًا')}
+function toggleDoctor(id,v){doctor(id).active=v;save();renderPublic();toast(v?'تم تفعيل الدكتور':'تم إيقاف الدكتور مؤقتًا')}
+function resetDemo(){confirmAction('إعادة تعيين بيانات العرض؟','كل الحجوزات والدفعات والتعديلات التجريبية هتتمسح وترجع البيانات الأصلية.','إعادة التعيين',()=>{const role=state.role;state=seed();state.role=role;save();renderPublic();renderAdmin();toast('تمت إعادة تعيين بيانات العرض')})}
+function viewReports(){
+  const list=state.appointments,completed=list.filter(a=>a.status==='completed').length,noshow=list.filter(a=>a.status==='noshow').length;
+  const denom=completed+noshow,rate=denom?Math.round(noshow/denom*100):0;
+  const revenue=state.invoices.reduce((s,i)=>s+i.paid,0);
+  const byService=state.services.map(s=>({name:s.name,count:list.filter(a=>a.serviceId===s.id&&a.status!=='cancelled').length})).filter(x=>x.count);
+  const max=Math.max(1,...byService.map(x=>x.count));
+  const colors=['#0f766e','#c69a4a','#315c6b','#7fb3a3','#d9b978','#475467'];
+  let acc=0;const totalCount=byService.reduce((s,x)=>s+x.count,0)||1;
+  const segments=byService.map((x,i)=>{const start=acc/totalCount*360;acc+=x.count;const end=acc/totalCount*360;return`${colors[i%colors.length]} ${start}deg ${end}deg`}).join(',');
+  return`<div class="grid kpis">
+    <div class="card kpi"><small>إجمالي الحجوزات</small><strong>${list.filter(a=>a.status!=='cancelled').length}</strong><span>باستثناء الملغية</span></div>
+    <div class="card kpi"><small>جلسات مكتملة</small><strong>${completed}</strong><span>حتى الآن</span></div>
+    <div class="card kpi"><small>نسبة عدم الحضور</small><strong>${rate}%</strong><span>${noshow} حالة لم تحضر</span></div>
+    <div class="card kpi"><small>إيراد محصّل</small><strong>${money(revenue)}</strong><span>من الفواتير المسجلة</span></div>
+  </div>
+  <div class="two-col">
+    <section class="panel"><div class="panel-head"><h3>الحجوزات حسب الخدمة</h3></div><div class="chart-bars">
+      ${byService.map(x=>`<div class="bar-row"><span>${esc(x.name)}</span><div class="bar-track"><div class="bar-fill" style="width:${x.count/max*100}%"></div></div><b>${x.count} حجز</b></div>`).join('')||'<div class="empty">لا توجد بيانات بعد.</div>'}
+    </div></section>
+    <section class="panel"><div class="panel-head"><h3>توزيع الخدمات</h3></div><div class="donut-wrap">
+      <div role="img" aria-label="رسم دائري لتوزيع الحجوزات حسب الخدمة" style="width:170px;height:170px;border-radius:50%;background:conic-gradient(${segments});display:grid;place-items:center;flex:none"><div style="width:104px;height:104px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center"><div><strong style="font-size:1.5rem">${totalCount}</strong><div class="meta">حجز</div></div></div></div>
+      <div class="legend">${byService.map((x,i)=>`<span><i style="background:${colors[i%colors.length]}"></i>${esc(x.name)} — ${Math.round(x.count/totalCount*100)}%</span>`).join('')}</div>
+    </div></section>
+  </div>`;
+}
+renderPublic();
+</script>
+
+<script>
+/* Premium motion layer: presentation only; booking/admin state logic above is untouched. */
+(function(){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const progress=document.getElementById('scrollProgress');
+  const topbar=document.querySelector('.topbar');
+  function onScroll(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+    topbar.classList.toggle('scrolled',scrollY>18);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const revealTargets=[...document.querySelectorAll('#publicView .section-head,#publicView .why .card,#publicView .testimonials .card,#publicView .contact-grid>* ,#publicView .reveal')];
+  revealTargets.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--delay',((i%4)*0.08)+'s')});
+  if('IntersectionObserver' in window&&!reduce){
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+    revealTargets.forEach(el=>io.observe(el));
+  }else revealTargets.forEach(el=>el.classList.add('in'));
+
+  function animateCount(el){
+    const target=Number(el.dataset.count),dec=Number(el.dataset.decimals||0);
+    if(reduce){el.textContent=target.toFixed(dec);return}
+    const start=performance.now(),dur=1300;
+    function tick(now){const p=Math.min(1,(now-start)/dur),e=1-Math.pow(1-p,3);el.textContent=(target*e).toFixed(dec);if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  const counters=[...document.querySelectorAll('[data-count]')];
+  if('IntersectionObserver' in window){
+    const cio=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target)}}),{threshold:.6});
+    counters.forEach(el=>cio.observe(el));
+  }else counters.forEach(animateCount);
+
+  function syncAvailability(){
+    const next=document.getElementById('nextSlotText')?.textContent?.trim();
+    const strip=document.getElementById('availabilityText');
+    const mobile=document.getElementById('mobileNextSlot');
+    if(next&&!next.includes('جارٍ')){
+      if(strip)strip.textContent='أقرب موعد متاح: '+next+' — اختار وقتك قبل ما يتقفل.';
+      if(mobile)mobile.textContent='أقرب موعد: '+next;
+    }
+  }
+  syncAvailability();setInterval(syncAvailability,2500);
+
+  document.querySelectorAll('[data-system-tab]').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('[data-system-tab]').forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',t===tab?'true':'false')});
+      document.querySelectorAll('[data-system-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.systemPanel===tab.dataset.systemTab));
+    });
+  });
+
+  const smileRange=document.getElementById('smileRange'),smileVisual=document.getElementById('smileVisual');
+  if(smileRange&&smileVisual){
+    const updateSmile=()=>smileVisual.style.setProperty('--smile',smileRange.value+'%');
+    smileRange.addEventListener('input',updateSmile);updateSmile();
+  }
+
+  if(fine&&!reduce){
+    const card=document.getElementById('heroCard');
+    if(card){
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform=`perspective(1100px) rotateY(${x*-7}deg) rotateX(${y*7}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave',()=>card.style.transform='');
+    }
+    document.querySelectorAll('.magnetic').forEach(btn=>{
+      btn.addEventListener('pointermove',e=>{
+        const r=btn.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+        btn.style.transform=`translate(${x*.14}px,${y*.22-2}px)`;
+      });
+      btn.addEventListener('pointerleave',()=>btn.style.transform='');
+    });
+  }
+
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.btn');if(!btn||reduce)return;
+    const r=btn.getBoundingClientRect(),size=Math.max(r.width,r.height),ripple=document.createElement('span');
+    ripple.className='ripple';ripple.style.width=ripple.style.height=size+'px';
+    ripple.style.left=(e.clientX-r.left-size/2)+'px';ripple.style.top=(e.clientY-r.top-size/2)+'px';
+    btn.appendChild(ripple);setTimeout(()=>ripple.remove(),700);
+  });
+
+  const originalShowView=window.showView;
+  if(typeof originalShowView==='function'){
+    window.showView=function(v){document.body.classList.toggle('admin-open',v==='admin');return originalShowView(v)};
+  }
+
+  const modalRoot=document.getElementById('modalRoot');
+  if(modalRoot&&!reduce){
+    new MutationObserver(()=>{
+      const icon=modalRoot.querySelector('.success-icon');
+      if(!icon||icon.dataset.celebrated)return;
+      icon.dataset.celebrated='1';
+      const modal=icon.closest('.modal');if(!modal)return;
+      modal.style.position='relative';modal.style.overflow='hidden';
+      const colors=['#0f766e','#2dd4bf','#c69a4a','#e9cf9a','#15957f'];
+      for(let i=0;i<30;i++){
+        const piece=document.createElement('span');piece.className='confetti-piece';
+        piece.style.background=colors[i%colors.length];
+        piece.style.setProperty('--x',((Math.random()-.5)*430)+'px');
+        piece.style.setProperty('--y',(120+Math.random()*260)+'px');
+        piece.style.setProperty('--r',((Math.random()-.5)*720)+'deg');
+        piece.style.animationDelay=(Math.random()*.18)+'s';
+        modal.appendChild(piece);setTimeout(()=>piece.remove(),1700);
+      }
+    }).observe(modalRoot,{childList:true,subtree:true});
+  }
+})();
+</script>
+</body>
+</html>
